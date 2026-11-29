@@ -439,7 +439,7 @@ const REVIEWS=[
   f.addEventListener('submit',e=>{
     e.preventDefault();const b=f.querySelector('button');b.disabled=true;st.textContent='Sending…';
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
-      .then(r=>{if(!r.ok)throw 0;f.reset();st.textContent='Thank you! Your review is with me now. Once I read it, it will appear here.'})
+      .then(r=>{if(!r.ok)throw 0;f.reset();st.textContent='Thank you for your words, I look forward to seeing you again!'})
       .catch(()=>{st.textContent='Something went wrong. Please try again, or email me at hgenesiis.3@gmail.com.'})
       .finally(()=>{b.disabled=false});
   });
