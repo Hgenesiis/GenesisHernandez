@@ -86,8 +86,8 @@ body.view-home .nav .home{display:none}
 .reviews{background:var(--wine);color:var(--paper);padding:clamp(64px,9vw,120px) 0;scroll-margin-top:80px;overflow:hidden}
 .reviews .eyebrow{color:var(--blush)}
 .rv-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:clamp(24px,3vw,40px)}
-.reviews h2{font:400 clamp(40px,5vw,72px)/1.05 var(--main);margin:.3em 0 0;letter-spacing:-.01em}
-.rv-sub{margin:.5em 0 0;font:400 clamp(17px,1.4vw,20px)/1.4 var(--btn);font-style:italic;color:var(--blush)}
+.reviews h2{font:400 clamp(40px,5vw,72px)/1.05 var(--main);margin:0;letter-spacing:-.01em}
+.rv-sub{margin:0 0 1.2em;font:400 clamp(17px,1.4vw,20px)/1.4 var(--btn);font-style:italic;color:var(--blush)}
 .rv-arrows{display:flex;gap:10px}
 .rv-arrows button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(247,241,230,.45);background:transparent;color:var(--paper);font:400 18px/1 var(--sub);cursor:pointer;transition:background .2s,color .2s}
 .rv-arrows button:hover{background:var(--paper);color:var(--wine)}
@@ -247,11 +247,11 @@ footer small{display:block;width:100%;padding-top:20px;border-top:1px solid rgba
   <!-- REVIEWS: approved reviews come from the REVIEWS list in the script below -->
   <section class="reviews" id="reviews" aria-labelledby="rv-title">
     <div class="wrap">
-      <div class="eyebrow">Reviews</div>
       <div class="rv-head">
-        <div><h2 id="rv-title">What they say</h2><p class="rv-sub">Read reviews, partner with confidence</p></div>
+        <h2 id="rv-title">What they say</h2>
         <div class="rv-arrows" id="rv-arrows"><button type="button" id="rv-prev" aria-label="Previous reviews">←</button><button type="button" id="rv-next" aria-label="Next reviews">→</button></div>
       </div>
+      <p class="rv-sub" id="rv-sub">Read reviews, partner with confidence</p>
       <ul class="rv-list" id="rv-list" tabindex="0" aria-label="Reviews, scroll sideways"></ul>
 
       <form class="rv-form" name="reviews" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="rv-form">
@@ -259,7 +259,7 @@ footer small{display:block;width:100%;padding-top:20px;border-top:1px solid rgba
         <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <h3>Leave a review</h3>
         <label for="rv-name">Your name</label><input id="rv-name" name="name" required maxlength="80" autocomplete="name">
-        <label for="rv-brand">Brand or role (optional)</label><input id="rv-brand" name="brand" maxlength="80" placeholder="e.g. Founder, Grun Studio">
+        <label for="rv-brand">Brand or role (optional)</label><input id="rv-brand" name="brand" maxlength="80" placeholder="e.g. Founder, Kyla Jewelry">
         <label for="rv-text">Your review</label>
         <textarea id="rv-text" name="review" required maxlength="800"></textarea>
         <button type="submit" class="book light">Send review <span class="disc" aria-hidden="true">→</span></button>
@@ -428,7 +428,7 @@ const REVIEWS=[
 (function(){
   const list=document.getElementById('rv-list');
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  if(!REVIEWS.length){list.hidden=true;document.getElementById('rv-arrows').hidden=true;document.getElementById('reviews').classList.add('empty')}
+  if(!REVIEWS.length){list.hidden=true;document.getElementById('rv-arrows').hidden=true;document.getElementById('rv-sub').hidden=true;document.getElementById('reviews').classList.add('empty')}
   list.innerHTML=REVIEWS.map(r=>`<li><blockquote>${esc(r.quote)}</blockquote><div class="who">${esc(r.name)}${r.brand?' · '+esc(r.brand):''}</div></li>`).join('');
   const pv=document.getElementById('rv-prev'),nx=document.getElementById('rv-next');
   const step=()=>{const li=list.querySelector('li');return li?li.offsetWidth+parseFloat(getComputedStyle(list).columnGap||0):300};
